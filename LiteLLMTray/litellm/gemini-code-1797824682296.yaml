@@ -1,0 +1,68 @@
+model_list:
+  # === claude-haiku-4-5 后台子任务 / 简单检索 -> 中转站 Flash-1214 ===
+  - model_name: x5m5x-005-deepseek-v4.1-flash-1214
+    litellm_params:
+      model: openai/deepseek-v4.1-flash-1214
+      api_base: https://api.x6m6x.com/v1
+      api_key: os.environ/X5M5X_005_API_KEY
+
+  - model_name: x5m5x-010-deepseek-v4.1-flash-1214
+    litellm_params:
+      model: openai/deepseek-v4.1-flash-1214
+      api_base: https://api.x6m6x.com/v1
+      api_key: os.environ/X5M5X_010_API_KEY
+
+  - model_name: x5m5x-official-deepseek-v4.1-flash-1214
+    litellm_params:
+      model: openai/deepseek-v4.1-flash-1214
+      api_base: https://api.x6m6x.com/v1
+      api_key: os.environ/X5M5X_OFFICIAL_API_KEY
+
+  - model_name: openrouter-deepseek-v4.1-flash-1214
+    litellm_params:
+      model: openai/deepseek/deepseek-v4.1-flash-1214 # 以 OpenRouter 后台实际 model ID 为准
+      api_base: https://openrouter.ai/api/v1
+      api_key: os.environ/OPENROUTER_API_KEY
+
+  # === claude-sonnet-5-5 日常主力编码 -> DeepSeek 官方（吃前缀缓存） ===
+  - model_name: ds-official-deepseek-v4.1-flash-1214
+    litellm_params:
+      model: openai/deepseek-v4.1-flash-1214
+      api_base: https://api.deepseek.com/v1
+      api_key: os.environ/DS_OFFICIAL_API_KEY
+
+  # === claude-opus-5-5 Plan / 复杂规划 / Review -> GPT 中转站 6.2 Sol ===
+  - model_name: yundu-gpt-6.2-sol
+    litellm_params:
+      model: openai/gpt-6.2-sol
+      api_base: https://gd.yundu.lol/v1
+      api_key: os.environ/YUNDU_API_KEY
+
+  # === 手动救火模型 -> GPT-6.3 Astra ===
+  - model_name: yundu-gpt-6.3-astra
+    litellm_params:
+      model: openai/gpt-6.3-astra
+      api_base: https://gd.yundu.lol/v1
+      api_key: os.environ/YUNDU_API_KEY
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 120
+  num_retries: 1
+  fallbacks:
+    - x5m5x-005-deepseek-v4.1-flash-1214:
+        - x5m5x-010-deepseek-v4.1-flash-1214
+        - x5m5x-official-deepseek-v4.1-flash-1214
+        - openrouter-deepseek-v4.1-flash-1214
+        - ds-official-deepseek-v4.1-flash-1214
+    - x5m5x-010-deepseek-v4.1-flash-1214:
+        - x5m5x-official-deepseek-v4.1-flash-1214
+        - openrouter-deepseek-v4.1-flash-1214
+        - ds-official-deepseek-v4.1-flash-1214
+    - x5m5x-official-deepseek-v4.1-flash-1214:
+        - openrouter-deepseek-v4.1-flash-1214
+        - ds-official-deepseek-v4.1-flash-1214
+    - openrouter-deepseek-v4.1-flash-1214:
+        - ds-official-deepseek-v4.1-flash-1214
+    - ds-official-deepseek-v4.1-flash-1214:
+        - yundu-gpt-6.2-sol
