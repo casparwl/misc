@@ -1,0 +1,12 @@
+# Python 虚拟环境
+.venv/
+
+# 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 构建产物（由 build.bat 生成）
+build/
+dist/
+*.spec
