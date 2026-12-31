@@ -1,22 +1,28 @@
 model_list:
-  # === Flash-1214（Haiku / Subagent / 日常主力 Sonnet 首选） ===
-  - model_name: x5m5x-010-deepseek-v4.1-flash-1214
+  # === Flash-1214（主推 0.08 / 稳定 0.12 / 高速 0.15 / 跨平台兜底） ===
+  - model_name: x5m5x-primary-deepseek-v4.1-flash-1214
     litellm_params:
       model: openai/deepseek-v4.1-flash-1214
       api_base: https://api.x6m6x.com/v1
-      api_key: os.environ/X5M5X_010_API_KEY
+      api_key: os.environ/X5M5X_PRIMARY_API_KEY
 
-  - model_name: x5m5x-015-deepseek-v4.1-flash-1214
+  - model_name: x5m5x-primary-hy4.1-flash
     litellm_params:
-      model: openai/deepseek-v4.1-flash-1214
+      model: openai/hy4.1-flash
       api_base: https://api.x6m6x.com/v1
-      api_key: os.environ/X5M5X_015_API_KEY
+      api_key: os.environ/X5M5X_PRIMARY_API_KEY
 
-  - model_name: x5m5x-official-deepseek-v4.1-flash-1214
+  - model_name: x5m5x-stable-deepseek-v4.1-flash-1214
     litellm_params:
       model: openai/deepseek-v4.1-flash-1214
       api_base: https://api.x6m6x.com/v1
-      api_key: os.environ/X5M5X_OFFICIAL_API_KEY
+      api_key: os.environ/X5M5X_STABLE_API_KEY
+
+  - model_name: x5m5x-hs-deepseek-v4.1-flash-1214
+    litellm_params:
+      model: openai/deepseek-v4.1-flash-1214
+      api_base: https://api.x6m6x.com/v1
+      api_key: os.environ/X5M5X_HS_API_KEY
 
   - model_name: openrouter-deepseek-v4.1-flash-1214
     litellm_params:
@@ -30,12 +36,18 @@ model_list:
       api_base: https://api.deepseek.com/v1
       api_key: os.environ/DS_OFFICIAL_API_KEY
 
-  # === V4-Pro-0813（仅保留 0.1x 与官方兜底，备用） ===
-  - model_name: x5m5x-010-deepseek-v4-pro-0813
+  # === V4-Pro-0813（主推 0.08 / 稳定 0.12 / 官方兜底） ===
+  - model_name: x5m5x-primary-deepseek-v4-pro-0813
     litellm_params:
       model: openai/deepseek-v4-pro-0813
       api_base: https://api.x6m6x.com/v1
-      api_key: os.environ/X5M5X_010_API_KEY
+      api_key: os.environ/X5M5X_PRIMARY_API_KEY
+
+  - model_name: x5m5x-stable-deepseek-v4-pro-0813
+    litellm_params:
+      model: openai/deepseek-v4-pro-0813
+      api_base: https://api.x6m6x.com/v1
+      api_key: os.environ/X5M5X_STABLE_API_KEY
 
   - model_name: ds-official-deepseek-v4-pro
     litellm_params:
@@ -43,50 +55,71 @@ model_list:
       api_base: https://api.deepseek.com/v1
       api_key: os.environ/DS_OFFICIAL_API_KEY
 
-  # === GPT 系列（Opus / Fable 规划与救火） ===
-  - model_name: yundu-gpt-6.2-sol
+  # === GPT 系列（福利组 bns / 特惠组 prm 双向兜底） ===
+  - model_name: yundu-bns-gpt-6.2-sol
     litellm_params:
       model: openai/gpt-6.2-sol
       api_base: https://gd.yundu.lol/v1
-      api_key: os.environ/YUNDU_API_KEY
+      api_key: os.environ/YUNDU_GPT_BNS_API_KEY
 
-  - model_name: yundu-gpt-6.3-astra
+  - model_name: yundu-prm-gpt-6.2-sol
+    litellm_params:
+      model: openai/gpt-6.2-sol
+      api_base: https://gd.yundu.lol/v1
+      api_key: os.environ/YUNDU_GPT_PRM_API_KEY
+
+  - model_name: yundu-bns-gpt-6.3-astra
     litellm_params:
       model: openai/gpt-6.3-astra
       api_base: https://gd.yundu.lol/v1
-      api_key: os.environ/YUNDU_API_KEY
+      api_key: os.environ/YUNDU_GPT_BNS_API_KEY
+
+  - model_name: yundu-prm-gpt-6.3-astra
+    litellm_params:
+      model: openai/gpt-6.3-astra
+      api_base: https://gd.yundu.lol/v1
+      api_key: os.environ/YUNDU_GPT_PRM_API_KEY
 
 litellm_settings:
   drop_params: true
   request_timeout: 120
   num_retries: 1
   fallbacks:
-    - x5m5x-010-deepseek-v4.1-flash-1214:
-        - x5m5x-015-deepseek-v4.1-flash-1214
-        - x5m5x-official-deepseek-v4.1-flash-1214
+    - x5m5x-primary-hy4.1-flash:
+        - x5m5x-primary-deepseek-v4.1-flash-1214
+        - x5m5x-stable-deepseek-v4.1-flash-1214
+        - x5m5x-hs-deepseek-v4.1-flash-1214
+    - x5m5x-primary-deepseek-v4.1-flash-1214:
+        - x5m5x-stable-deepseek-v4.1-flash-1214
+        - x5m5x-hs-deepseek-v4.1-flash-1214
         - openrouter-deepseek-v4.1-flash-1214
         - ds-official-deepseek-flash
-    - x5m5x-015-deepseek-v4.1-flash-1214:
-        - x5m5x-010-deepseek-v4.1-flash-1214
-        - x5m5x-official-deepseek-v4.1-flash-1214
+    - x5m5x-stable-deepseek-v4.1-flash-1214:
+        - x5m5x-primary-deepseek-v4.1-flash-1214
+        - x5m5x-hs-deepseek-v4.1-flash-1214
         - openrouter-deepseek-v4.1-flash-1214
         - ds-official-deepseek-flash
-    - x5m5x-official-deepseek-v4.1-flash-1214:
-        - x5m5x-010-deepseek-v4.1-flash-1214
-        - x5m5x-015-deepseek-v4.1-flash-1214
+    - x5m5x-hs-deepseek-v4.1-flash-1214:
+        - x5m5x-primary-deepseek-v4.1-flash-1214
+        - x5m5x-stable-deepseek-v4.1-flash-1214
         - openrouter-deepseek-v4.1-flash-1214
         - ds-official-deepseek-flash
     - openrouter-deepseek-v4.1-flash-1214:
-        - x5m5x-010-deepseek-v4.1-flash-1214
-        - x5m5x-official-deepseek-v4.1-flash-1214
+        - x5m5x-primary-deepseek-v4.1-flash-1214
+        - x5m5x-stable-deepseek-v4.1-flash-1214
+        - x5m5x-hs-deepseek-v4.1-flash-1214
         - ds-official-deepseek-flash
-    - x5m5x-010-deepseek-v4-pro-0813:
+    - x5m5x-primary-deepseek-v4-pro-0813:
+        - x5m5x-stable-deepseek-v4-pro-0813
         - ds-official-deepseek-v4-pro
-    - yundu-gpt-6.2-sol:
-        - yundu-gpt-6.3-astra
-        - x5m5x-010-deepseek-v4-pro-0813
+    - x5m5x-stable-deepseek-v4-pro-0813:
+        - x5m5x-primary-deepseek-v4-pro-0813
         - ds-official-deepseek-v4-pro
-    - yundu-gpt-6.3-astra:
-        - yundu-gpt-6.2-sol
-        - x5m5x-010-deepseek-v4-pro-0813
-        - ds-official-deepseek-v4-pro
+    - yundu-bns-gpt-6.2-sol:
+        - yundu-prm-gpt-6.2-sol
+    - yundu-prm-gpt-6.2-sol:
+        - yundu-bns-gpt-6.2-sol
+    - yundu-bns-gpt-6.3-astra:
+        - yundu-prm-gpt-6.3-astra
+    - yundu-prm-gpt-6.3-astra:
+        - yundu-bns-gpt-6.3-astra
